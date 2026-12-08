@@ -8,6 +8,25 @@
 <link rel="stylesheet" href="css/style.css">
 
 <style>
+
+.plan-card{
+    background:white;
+    padding:25px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.countdown{
+    margin-top:15px;
+    padding:12px;
+    background:#fff0f5;
+    border-radius:10px;
+    color:#e91e63;
+    font-weight:bold;
+    text-align:center;
+}
+
 .plan-card{
     background:white;
     padding:25px;
@@ -58,7 +77,23 @@
 <p>
 A collection of dreams, plans, and memories that we are creating together ❤️
 </p>
+<div class="plan-card upcoming">
 
+    <div class="plan-date">
+        14 February 2027
+    </div>
+
+    <div class="plan-title">
+        ❤️ Valentine's Date Night
+    </div>
+
+    <p>
+        Dinner together and a romantic evening.
+    </p>
+
+    <div class="countdown" data-date="2027-02-14"></div>
+
+</div>
 <div class="plan-card upcoming">
     <div class="plan-date">January 2027</div>
     <div class="plan-title">Weekend Adventure</div>
@@ -80,6 +115,62 @@ A collection of dreams, plans, and memories that we are creating together ❤️
 </div>
 
 </section>
+<script>
 
+function updateCountdowns(){
+
+    document
+        .querySelectorAll('.countdown')
+        .forEach(item => {
+
+            const target =
+                new Date(item.dataset.date);
+
+            const now =
+                new Date();
+
+            const difference =
+                target - now;
+
+            const days =
+                Math.ceil(
+                    difference /
+                    (1000*60*60*24)
+                );
+
+            if(days > 1){
+
+                item.innerHTML =
+                    '⏳ ' +
+                    days +
+                    ' days remaining';
+
+            }
+            else if(days === 1){
+
+                item.innerHTML =
+                    '⏳ Tomorrow!';
+
+            }
+            else if(days === 0){
+
+                item.innerHTML =
+                    '🎉 Today!';
+
+            }
+            else{
+
+                item.innerHTML =
+                    '✅ Completed';
+
+            }
+
+        });
+
+}
+
+updateCountdowns();
+
+</script>
 </body>
 </html>
