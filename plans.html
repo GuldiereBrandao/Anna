@@ -16,7 +16,16 @@
     border-radius:15px;
     box-shadow:0 4px 10px rgba(0,0,0,.1);
 }
-
+.countdown-live{
+    margin-top:15px;
+    padding:15px;
+    background:#fff0f5;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    color:#e91e63;
+    font-size:1.1rem;
+}
 .countdown{
     margin-top:15px;
     padding:12px;
@@ -94,24 +103,20 @@ A collection of dreams, plans, and memories that we are creating together ❤️
     <div class="countdown" data-date="2027-02-14"></div>
 
 </div>
-<div class="plan-card upcoming">
-    <div class="plan-date">January 2027</div>
-    <div class="plan-title">Weekend Adventure</div>
-    <p>Explore somewhere new together.</p>
-</div>
 
-<div class="plan-card upcoming">
-    <div class="plan-date">Summer 2027</div>
-    <div class="plan-title">New Travel Destination</div>
-    <p>Another unforgettable trip together.</p>
-</div>
+<div class="plan-card">
 
-<div class="plan-card upcoming">
-    <div class="plan-date">Future</div>
-    <div class="plan-title">Build Our Family ❤️</div>
+    <h3>❤️ Korean Dinner Date</h3>
+
     <p>
-        The adventure I look forward to the most.
+        A special dinner together.
     </p>
+
+    <div
+        class="countdown-live"
+        data-date="2027-01-15T19:00:00">
+    </div>
+
 </div>
 
 </section>
@@ -170,6 +175,73 @@ function updateCountdowns(){
 }
 
 updateCountdowns();
+
+</script>
+<script>
+
+function updateCountdowns(){
+
+    document
+        .querySelectorAll(".countdown-live")
+        .forEach(card => {
+
+            const target =
+                new Date(card.dataset.date);
+
+            const now =
+                new Date();
+
+            const diff =
+                target - now;
+
+            if(diff <= 0){
+
+                card.innerHTML =
+                    "✅ Memory Made";
+
+                return;
+            }
+
+            const days =
+                Math.floor(
+                    diff /
+                    (1000*60*60*24)
+                );
+
+            const hours =
+                Math.floor(
+                    (diff%(1000*60*60*24))
+                    /(1000*60*60)
+                );
+
+            const minutes =
+                Math.floor(
+                    (diff%(1000*60*60))
+                    /(1000*60)
+                );
+
+            const seconds =
+                Math.floor(
+                    (diff%(1000*60))
+                    /1000
+                );
+
+            card.innerHTML =
+                `
+                ⏳ ${days}d
+                ${hours}h
+                ${minutes}m
+                ${seconds}s
+                `;
+        });
+}
+
+updateCountdowns();
+
+setInterval(
+    updateCountdowns,
+    1000
+);
 
 </script>
 </body>
